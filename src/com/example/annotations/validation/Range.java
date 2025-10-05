@@ -1,0 +1,17 @@
+package com.example.annotations.validation;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+/**
+ * Vérifie que la valeur numérique est dans un intervalle
+ */
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
+public @interface Range {
+    int min() default Integer.MIN_VALUE;
+    int max() default Integer.MAX_VALUE;
+    String message() default "La valeur doit être entre {min} et {max}";
+}
